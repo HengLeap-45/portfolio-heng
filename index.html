@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-bs-theme="dark" data-palette="sunset">
+	<head>
+		<!--
+  FEATURE INDEX (all features live in this one HTML file)
+  Pages: Home, Work, Case study, Services, About, Pricing, Blog, Contact (hash routing)
+  Style: 4 colour palettes, light/dark mode, text size control, print styles
+  Animation: page transitions, hero title, gradient text, drifting blobs, parallax blobs,
+             staggered reveals, card spotlight, magnetic buttons, button ripple, shine sweep,
+             animated gradient banner, marquee, count-up stats, skill bars, progress bar
+  Interactive: search, work filters, case study tabs, before/after slider, save project,
+               blog filter and article panel, pricing toggle, estimator, FAQ, booking calendar,
+               contact form with validation, newsletter, share, quick chat, cookie banner,
+               back to top, keyboard shortcuts (/ search, t theme, p palette)
+-->
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+		<meta
+			name="description"
+			content="Portfolio of Tha Leapheng, Management Information System student and web designer."
+		/>
+		<title>Tha Leapheng, Web Designer and Front-end Developer</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400..600&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+		/>
+		<link href="./tailwind.css" rel="stylesheet" />
+		<script>
+			try {
+				const savedTheme = localStorage.getItem("portfolio-theme");
+				if (savedTheme === "light" || savedTheme === "dark") {
+					document.documentElement.setAttribute("data-theme", savedTheme);
+					document.documentElement.setAttribute("data-bs-theme", savedTheme);
+				}
+			} catch (error) {
+				console.warn("Could not load the saved theme preference.", error);
+			}
+		</script>
+		<style>
+			/* Base theme (sunset, light) */
+			:root {
+				--bg: #fffdf9;
+				--surface: #ffffff;
+				--ink: #171523;
+				--soft: #555266;
+				--line: #e7e2da;
+				--coral: #ff6b4a;
+				--sun: #ffc53d;
+				--mint: #22c49a;
+				--violet: #5b42c9;
+				--link: #5b42c9;
+				--pink: #ff5fa2;
+				--sky: #3db5ff;
+				--bs-body-bg: var(--bg);
+				--bs-body-color: var(--ink);
+				--bs-body-font-family: "Instrument Sans", system-ui, sans-serif;
+				--bs-link-color: var(--link);
+				--bs-border-color: var(--line);
+				color-scheme: light;
+			}
+			[data-theme="dark"] {
+				--bg: #100e19;
+				--surface: #1c1929;
+				--ink: #f6f4ff;
+				--soft: #c1bdd3;
+				--line: #39364e;
+				--link: #b7a5ff;
+				color-scheme: dark;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root:not([data-theme="light"]) {
+					--bg: #100e19;
+					--surface: #1c1929;
+					--ink: #f6f4ff;
+					--soft: #c1bdd3;
+					--line: #39364e;
+					--link: #b7a5ff;
+					color-scheme: dark;
+				}
+			}
+			/* Palettes */
+			[data-palette="ocean"] {
+				--coral: #0ea5e9;
+				--sun: #67e8f9;
+				--mint: #14b8a6;
+				--violet: #1d4ed8;
+				--pink: #06b6d4;
+				--sky: #38bdf8;
+			}
+			[data-palette="forest"] {
+				--coral: #16a34a;
+				--sun: #a3e635;
+				--mint: #10b981;
+				--violet: #15803d;
+				--pink: #84cc16;
+				--sky: #22c55e;
+			}
+			[data-palette="berry"] {
+				--coral: #e11d48;
+				--sun: #fb7185;
+				--mint: #f472b6;
+				--violet: #7e22ce;
+				--pink: #db2777;
+				--sky: #c084fc;
+			}
+
+			html {
+				scroll-behavior: smooth;
+				scroll-padding-top: 90px;
+			}
+			html {
+				background: var(--bg);
+				transition: background-color 0.3s ease;
+			}
+			
+			#app,
+			footer {
+				position: relative;
+				z-index: 1;
+			}
+			body {
+				background: transparent;
+				color: var(--ink);
+				font-family: var(--bs-body-font-family);
+				-webkit-font-smoothing: antialiased;
+				transition:
+					background 0.3s,
+					color 0.3s;
+			}
+			:focus-visible {
+				outline: 3px solid var(--link);
+				outline-offset: 3px;
+				border-radius: 8px;
+			}
+			.text-on-light,
+			.text-on-accent {
+				color: #171523 !important;
+			}
+			.theme-icon-sun {
+				display: none;
+			}
+			[data-theme="dark"] .theme-icon-moon {
+				display: none;
+			}
+			[data-theme="dark"] .theme-icon-sun {
+				display: block;
+			}
+			.font-display {
+				font-variation-settings: "opsz" 96;
+			}
+			.reveal {
+				opacity: 0;
+				transform: translateY(28px);
+				transition:
+					opacity 0.8s cubic-bezier(0.2, 0.7, 0.1, 1),
+					transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+			}
+			.reveal.in {
+				opacity: 1;
+				transform: none;
+			}
+			.card-tilt {
+				transition:
+					transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1),
+					box-shadow 0.35s;
+			}
+			.card-tilt:hover {
+				transform: translateY(-6px) rotate(-0.3deg);
+				box-shadow: 0 24px 40px -24px var(--violet);
+			}
+			.accordion-button {
+				background: transparent;
+				color: var(--ink);
+				font-weight: 600;
+				box-shadow: none !important;
+			}
+			.accordion-button:not(.collapsed) {
+				background: transparent;
+				color: var(--ink);
+			}
+			.accordion-item,
+			.accordion-body {
+				background: transparent;
+				color: var(--soft);
+				border-color: var(--line);
+			}
+			.nav-pills .nav-link {
+				color: var(--ink);
+				border-radius: 999px;
+				font-weight: 600;
+			}
+			.nav-pills .nav-link.active {
+				background: var(--ink);
+				color: var(--bg);
+			}
+			.form-control,
+			.form-select {
+				background-color: var(--bg);
+				color: var(--ink);
+				border: 2px solid var(--line);
+			}
+			.form-control:focus,
+			.form-select:focus {
+				background-color: var(--bg);
+				color: var(--ink);
+				border-color: var(--link);
+				box-shadow: 0 0 0 4px color-mix(in srgb, var(--link) 22%, transparent);
+			}
+			.form-control::placeholder {
+				color: var(--soft);
+				opacity: 0.7;
+			}
+			.modal-content,
+			.offcanvas {
+				background: var(--surface);
+				color: var(--ink);
+				border: 0;
+			}
+			.modal-content {
+				border-radius: 32px;
+				overflow: hidden;
+			}
+			.offcanvas {
+				background: var(--bg);
+			}
+			.toast {
+				background: var(--surface);
+				color: var(--ink);
+			}
+			.navbar-toggler {
+				border-color: var(--line);
+			}
+			.table {
+				--bs-table-bg: transparent;
+				--bs-table-color: var(--ink);
+				--bs-table-border-color: var(--line);
+			}
+			.purpose {
+				display: inline-flex;
+				gap: 0.6rem;
+				align-items: center;
+				border: 1.5px dashed var(--line);
+				border-radius: 999px;
+				padding: 0.45rem 1rem;
+				font-size: 0.92rem;
+				color: var(--soft);
+			}
+			.purpose b {
+				color: var(--ink);
+			}
+			.btn-pill {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.5rem;
+				border-radius: 999px;
+				padding: 0.9rem 1.4rem;
+				font-weight: 600;
+				text-decoration: none;
+				transition:
+					transform 0.2s,
+					background 0.2s,
+					color 0.2s;
+			}
+			.btn-pill:hover {
+				transform: translateY(-2px);
+			}
+			.eyebrow {
+				display: inline-block;
+				border-radius: 999px;
+				padding: 0.35rem 0.9rem;
+				font-size: 0.8rem;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+			}
+			.h-xl {
+				font-size: clamp(3rem, 9vw, 7.5rem);
+				line-height: 0.95;
+				letter-spacing: -0.045em;
+			}
+			.h-lg {
+				font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+				line-height: 1;
+				letter-spacing: -0.04em;
+			}
+			.section {
+				padding: clamp(4rem, 8vw, 6.5rem) 0;
+			}
+			.wrap {
+				max-width: 1320px;
+				margin: 0 auto;
+				padding: 0 clamp(1.25rem, 4vw, 3rem);
+			}
+			.prose-lite p {
+				color: var(--soft);
+				margin-bottom: 1rem;
+			}
+			#progress {
+				position: fixed;
+				top: 0;
+				left: 0;
+				height: 4px;
+				width: 0;
+				z-index: 1060;
+				background: linear-gradient(
+					90deg,
+					var(--coral),
+					var(--sun),
+					var(--mint),
+					var(--sky),
+					var(--violet),
+					var(--pink)
+				);
+			}
+			#glow {
+				position: fixed;
+				left: 0;
+				top: 0;
+				width: 420px;
+				height: 420px;
+				margin: -210px 0 0 -210px;
+				border-radius: 50%;
+				pointer-events: none;
+				opacity: 0.35;
+				filter: blur(60px);
+				background: radial-gradient(circle, var(--pink) 0%, transparent 65%);
+				display: none;
+				z-index: 0;
+			}
+			@media (hover: hover) and (min-width: 768px) {
+				#glow {
+					display: block;
+				}
+			}
+			[data-theme="light"] #glow {
+				opacity: 0.2;
+			}
+			/* FEATURE NEW: images fade in when loaded */
+			.img-fade {
+				opacity: 0;
+				transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+			}
+			.img-fade.loaded {
+				opacity: 1;
+			}
+			@media print {
+				header,
+				footer,
+				#chatBtn,
+				#chatPanel,
+				#toTop,
+				#progress,
+				#glow,
+				.fixed,
+				.offcanvas,
+				.modal,
+				.toast-container {
+					display: none !important;
+				}
+				body {
+					background: #fff;
+					color: #000;
+				}
+				.reveal {
+					opacity: 1 !important;
+					transform: none !important;
+				}
+			}
+			/* ===== Style and animation ===== */
+			/* FEATURE: gradient text that slowly shifts colour */
+			.grad-text {
+				background-size: 200% 200% !important;
+				animation: gradShift 6s ease infinite;
+			}
+			/* FEATURE: click ripple on pill buttons */
+			.btn-pill {
+				position: relative;
+				overflow: hidden;
+			}
+			.ripple {
+				position: absolute;
+				border-radius: 50%;
+				background: rgba(255, 255, 255, 0.45);
+				transform: scale(0);
+				animation: ripple 0.65s linear;
+				pointer-events: none;
+			}
+			@keyframes ripple {
+				to {
+					transform: scale(4);
+					opacity: 0;
+				}
+			}
+			/* FEATURE: parallax blobs follow the scroll position (set in JS) */
+			[data-speed] {
+				will-change: translate;
+			}
+			/* FEATURE: section heading underline draws in when revealed */
+			.reveal.in .draw-line {
+				transform: scaleX(1);
+			}
+			.draw-line {
+				display: block;
+				height: 4px;
+				width: 90px;
+				margin-top: 0.75rem;
+				border-radius: 4px;
+				background: linear-gradient(
+					90deg,
+					var(--coral),
+					var(--sun),
+					var(--mint)
+				);
+				transform: scaleX(0);
+				transform-origin: left;
+				transition: transform 1s 0.3s cubic-bezier(0.2, 0.7, 0.1, 1);
+			}
+			/* FEATURE: floating badges bob gently */
+			.bob {
+				animation: float 5s ease-in-out infinite;
+			}
+			.bob-2 {
+				animation-delay: -2.5s;
+			}
+			@keyframes pageIn {
+				from {
+					opacity: 0;
+					transform: translateY(18px);
+					filter: blur(6px);
+				}
+				to {
+					opacity: 1;
+					transform: none;
+					filter: none;
+				}
+			}
+			#app > * {
+				animation: pageIn 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+			}
+			@keyframes drift {
+				0%,
+				100% {
+					transform: translate(0, 0) scale(1);
+				}
+				50% {
+					transform: translate(40px, -30px) scale(1.08);
+				}
+			}
+			.blob-drift {
+				animation: drift 14s ease-in-out infinite;
+			}
+			@keyframes gradShift {
+				0% {
+					background-position: 0% 50%;
+				}
+				50% {
+					background-position: 100% 50%;
+				}
+				100% {
+					background-position: 0% 50%;
+				}
+			}
+			.grad-animate {
+				background-size: 200% 200% !important;
+				animation: gradShift 9s ease infinite;
+			}
+			@keyframes titleIn {
+				from {
+					opacity: 0;
+					transform: translateY(0.18em);
+					letter-spacing: -0.08em;
+				}
+				to {
+					opacity: 1;
+					transform: none;
+				}
+			}
+			.hero-title {
+				animation: titleIn 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+			}
+			.site-link {
+				position: relative;
+			}
+			.site-link::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: -6px;
+				height: 3px;
+				width: 0;
+				border-radius: 3px;
+				background: var(--coral);
+				transition: width 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+			}
+			.site-link:hover::after,
+			.site-link.font-bold::after {
+				width: 100%;
+			}
+			.card-tilt {
+				position: relative;
+				overflow: hidden;
+			}
+			.card-tilt::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				opacity: 0;
+				transition: opacity 0.3s;
+				background: radial-gradient(
+					360px circle at var(--mx, 50%) var(--my, 50%),
+					rgba(255, 255, 255, 0.22),
+					transparent 60%
+				);
+			}
+			.card-tilt:hover::before {
+				opacity: 1;
+			}
+			.btn-pill {
+				transition:
+					transform 0.25s cubic-bezier(0.2, 0.7, 0.1, 1),
+					translate 0.25s cubic-bezier(0.2, 0.7, 0.1, 1),
+					background 0.2s,
+					color 0.2s;
+			}
+			.reveal {
+				transition-duration: 0.9s;
+			}
+			@keyframes shine {
+				from {
+					background-position: -200% 0;
+				}
+				to {
+					background-position: 200% 0;
+				}
+			}
+			.shine {
+				background-image: linear-gradient(
+					110deg,
+					transparent 40%,
+					rgba(255, 255, 255, 0.35) 50%,
+					transparent 60%
+				);
+				background-size: 200% 100%;
+				animation: shine 3.5s linear infinite;
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.reveal {
+					opacity: 1;
+					transform: none;
+				}
+				html {
+					scroll-behavior: auto;
+				}
+				#app > *,
+				.blob-drift,
+				.grad-animate,
+				.grad-text,
+				.hero-title,
+				.shine,
+				.bob,
+				.draw-line {
+					animation: none !important;
+					transition: none !important;
+				}
+				.draw-line {
+					transform: scaleX(1);
+				}
+			}
+		</style>
+	<style>
+  /* Animated Solar System background (space-background.js). Sits behind all content and never blocks clicks. */
+  #space-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); transition: background-color 0.3s ease; }
+  #space-bg .space-layer { position: absolute; display: block; will-change: transform; }
+  #space-bg .space-orbits, #space-bg .space-planets { display: none; }
+</style>
+</head>
+	<body>
+		
+
+		<a
+			href="#app"
+			id="skipLink"
+			class="visually-hidden-focusable position-absolute start-0 top-0 m-3 rounded-pill bg-ink px-4 py-2 text-bg"
+			>Skip to content</a
+		>
+		<div id="progress" aria-hidden="true"></div>
+		<div id="glow" aria-hidden="true"></div>
+
+		<!-- NAVBAR -->
+		<header
+			class="sticky top-0 z-50 border-b border-line backdrop-blur"
+			style="background: color-mix(in srgb, var(--bg) 88%, transparent)"
+		>
+			<div class="wrap flex h-[72px] items-center justify-between gap-4">
+				<a
+					href="#/home"
+					class="flex items-center gap-2 font-display text-xl font-bold text-ink no-underline"
+				>
+					<img
+						src="./assets/logo.svg"
+						alt=""
+						width="36"
+						height="36"
+						class="h-9 w-9"
+					/>
+					Tha Leapheng
+				</a>
+				<nav class="hidden items-center gap-5 lg:flex" aria-label="Primary">
+					<a
+						href="#/home"
+						class="site-link text-ink no-underline text-[.95rem] font-medium"
+						data-route="home"
+						>Home</a
+					>
+					<a
+						href="#/work"
+						class="site-link text-ink no-underline text-[.95rem] font-medium"
+						data-route="work"
+						>Work</a
+					>
+					<a
+						href="#/services"
+						class="site-link text-ink no-underline text-[.95rem] font-medium"
+						data-route="services"
+						>Services</a
+					>
+					<a
+						href="#/about"
+						class="site-link text-ink no-underline text-[.95rem] font-medium"
+						data-route="about"
+						>About</a
+					>
+					<a
+						href="#/pricing"
+						class="site-link text-ink no-underline text-[.95rem] font-medium"
+						data-route="pricing"
+						>Pricing</a
+					>
+					<a
+						href="#/blog"
+						class="site-link text-ink no-underline text-[.95rem] font-medium"
+						data-route="blog"
+						>Blog</a
+					>
+					<a
+						href="#/contact"
+						class="btn-pill ms-1 bg-coral px-4 py-2 text-sm text-on-accent"
+						data-route="contact"
+						>Contact</a
+					>
+				</nav>
+				<div class="flex items-center gap-2">
+					<button
+						id="searchOpen"
+						class="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface"
+						aria-label="Search"
+						data-bs-toggle="modal"
+						data-bs-target="#searchModal"
+					>
+						<svg
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<circle cx="11" cy="11" r="7" />
+							<path d="M20 20l-4-4" />
+						</svg>
+					</button>
+					<button
+						id="paletteBtn"
+						class="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface"
+						aria-label="Change color palette"
+						title="Change palette"
+					>
+						<span
+							class="inline-block h-4 w-4 rounded-full"
+							style="
+								background: conic-gradient(
+									var(--coral),
+									var(--sun),
+									var(--mint),
+									var(--violet),
+									var(--pink)
+								);
+							"
+						></span>
+					</button>
+					<button
+						id="themeBtn"
+						class="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface"
+						type="button"
+						aria-label="Switch to light mode"
+						aria-pressed="true"
+					>
+						<svg
+							class="theme-icon-moon"
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+						</svg>
+						<svg
+							class="theme-icon-sun"
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							aria-hidden="true"
+						>
+							<circle cx="12" cy="12" r="4" />
+							<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+						</svg>
+					</button>
+					<button
+						class="navbar-toggler lg:hidden"
+						type="button"
+						data-bs-toggle="offcanvas"
+						data-bs-target="#mobileMenu"
+						aria-controls="mobileMenu"
+						aria-label="Open menu"
+					>
+						<span class="navbar-toggler-icon"></span>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<div
+			class="offcanvas offcanvas-end"
+			tabindex="-1"
+			id="mobileMenu"
+			aria-labelledby="mobileMenuLabel"
+		>
+			<div class="offcanvas-header">
+				<h5
+					class="offcanvas-title font-display text-2xl font-bold"
+					id="mobileMenuLabel"
+				>
+					Menu
+				</h5>
+				<button
+					type="button"
+					class="btn-close"
+					data-bs-dismiss="offcanvas"
+					aria-label="Close"
+				></button>
+			</div>
+			<div
+				class="offcanvas-body flex flex-col gap-1 font-display text-2xl font-semibold"
+			>
+				<a
+					href="#/home"
+					data-bs-dismiss="offcanvas"
+					class="rounded-xl px-2 py-2 text-ink no-underline"
+					>Home</a
+				>
+				<a
+					href="#/work"
+					data-bs-dismiss="offcanvas"
+					class="rounded-xl px-2 py-2 text-ink no-underline"
+					>Work</a
+				>
+				<a
+					href="#/services"
+					data-bs-dismiss="offcanvas"
+					class="rounded-xl px-2 py-2 text-ink no-underline"
+					>Services</a
+				>
+				<a
+					href="#/about"
+					data-bs-dismiss="offcanvas"
+					class="rounded-xl px-2 py-2 text-ink no-underline"
+					>About</a
+				>
+				<a
+					href="#/pricing"
+					data-bs-dismiss="offcanvas"
+					class="rounded-xl px-2 py-2 text-ink no-underline"
+					>Pricing</a
+				>
+				<a
+					href="#/blog"
+					data-bs-dismiss="offcanvas"
+					class="rounded-xl px-2 py-2 text-ink no-underline"
+					>Blog</a
+				>
+				<a
+					href="#/certificates"
+					data-bs-dismiss="offcanvas"
+					class="rounded-xl px-2 py-2 text-ink no-underline"
+					>Certificates</a
+				>
+				<a
+					href="#/contact"
+					data-bs-dismiss="offcanvas"
+					class="mt-4 rounded-full bg-coral px-5 py-3 text-center text-base font-semibold text-on-accent no-underline"
+					>Contact</a
+				>
+			</div>
+		</div>
+
+		<!-- PAGE CONTENT (rendered by router) -->
+		<main id="app" class="min-h-[70vh]" tabindex="-1"></main>
+
+		<!-- FOOTER -->
+		<footer class="mt-10 border-t border-line py-14 pb-28 lg:pb-14">
+			<div class="wrap">
+				<div class="grid gap-10 md:grid-cols-4">
+					<div>
+						<p class="font-display text-xl font-bold">Tha Leapheng</p>
+						<p class="mt-3 max-w-[30ch] text-soft">
+							Independent designer and developer making bold, fast digital
+							products.
+						</p>
+					</div>
+					<div>
+						<h4
+							class="mb-3 text-sm font-bold uppercase tracking-widest text-soft"
+						>
+							Pages
+						</h4>
+						<ul class="m-0 grid list-none gap-2 p-0">
+							<li><a href="#/work" class="text-ink no-underline">Work</a></li>
+							<li>
+								<a href="#/services" class="text-ink no-underline">Services</a>
+							</li>
+							<li><a href="#/about" class="text-ink no-underline">About</a></li>
+							<li><a href="#/certificates" class="text-ink no-underline">Certificates</a></li>
+							<li>
+								<a href="#/pricing" class="text-ink no-underline">Pricing</a>
+							</li>
+						</ul>
+					</div>
+					<div>
+						<h4
+							class="mb-3 text-sm font-bold uppercase tracking-widest text-soft"
+						>
+							Read
+						</h4>
+						<ul class="m-0 grid list-none gap-2 p-0">
+							<li><a href="#/blog" class="text-ink no-underline">Blog</a></li>
+							<li>
+								<a href="#/contact" class="text-ink no-underline">Contact</a>
+							</li>
+							<li>
+								<a href="#/contact" class="text-ink no-underline"
+									>Book a call</a
+								>
+							</li>
+						</ul>
+					</div>
+					<div>
+						<h4
+							class="mb-3 text-sm font-bold uppercase tracking-widest text-soft"
+						>
+							Connect
+						</h4>
+						<ul class="m-0 grid list-none gap-2 p-0">
+							<li>
+								<a
+									href="mailto:heng334466@gmail.com"
+									class="text-ink no-underline"
+									>heng334466@gmail.com</a
+								>
+							</li>
+							<li>
+								<a
+									href="https://github.com/HengLeap-45"
+									target="_blank"
+									rel="noopener"
+									class="text-ink no-underline"
+									>GitHub</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div
+					class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-4 text-sm"
+				>
+					<span>Local time: <b id="localClock" class="text-ink"></b></span>
+					<span class="flex items-center gap-2">
+						<span class="text-soft">Text size</span>
+						<button
+							id="fontDown"
+							class="rounded-full border border-line px-3 py-1 font-semibold"
+							aria-label="Smaller text"
+						>
+							A−
+						</button>
+						<button
+							id="fontReset"
+							class="rounded-full border border-line px-3 py-1 font-semibold"
+							aria-label="Reset text size"
+						>
+							A
+						</button>
+						<button
+							id="fontUp"
+							class="rounded-full border border-line px-3 py-1 font-semibold"
+							aria-label="Larger text"
+						>
+							A+
+						</button>
+					</span>
+					<span class="text-soft"
+						>Shortcuts: <kbd>/</kbd> search, <kbd>t</kbd> theme,
+						<kbd>p</kbd> palette</span
+					>
+				</div>
+				<div
+					class="mt-10 grid gap-6 rounded-3xl p-8 md:grid-cols-2"
+					style="
+						background: linear-gradient(
+							120deg,
+							var(--coral),
+							var(--pink) 50%,
+							var(--violet)
+						);
+					"
+				>
+					<div class="text-white">
+						<p class="m-0 font-display text-3xl font-bold">
+							Learning notes by email
+						</p>
+						<p class="mb-0 mt-2 opacity-90">
+							One short email a month. No spam.
+						</p>
+					</div>
+					<form
+						id="footNews"
+						class="flex gap-2 self-center rounded-full bg-white p-1.5"
+						novalidate
+					>
+						<input
+							type="email"
+							name="email"
+							required
+							placeholder="you@email.com"
+							aria-label="Email address"
+							class="min-w-0 flex-1 border-0 bg-transparent px-4 text-ink outline-none"
+						/>
+						<button
+							class="btn-pill bg-ink px-5 py-2.5 text-white"
+							type="submit"
+						>
+							Subscribe
+						</button>
+					</form>
+				</div>
+				<div
+					class="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm"
+				>
+					<span id="openStatus" class="font-semibold"></span>
+					<span class="flex items-center gap-3"
+						><span class="text-soft"
+							>Saved projects: <b id="savedCount" class="text-ink">0</b></span
+						><button
+							id="shareBtn"
+							class="rounded-full border border-line px-4 py-2 font-semibold"
+							type="button"
+						>
+							Share this page
+						</button>
+						<button
+							id="printBtn"
+							class="rounded-full border border-line px-4 py-2 font-semibold"
+							type="button"
+						>
+							Print or save as PDF
+						</button></span
+					>
+				</div>
+				<p class="mt-6 text-sm text-soft">
+					© 2026 Tha Leapheng. All rights reserved.
+				</p>
+			</div>
+		</footer>
+
+		<!-- Mobile bottom bar -->
+		<div
+			class="fixed bottom-0 left-0 right-0 z-[1025] flex gap-2 border-t border-line p-3 lg:hidden"
+			style="
+				background: var(--bg);
+				padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+			"
+		>
+			<a
+				href="#/work"
+				class="flex-1 rounded-full border-2 border-ink px-4 py-3 text-center font-semibold text-ink no-underline"
+				>Work</a
+			>
+			<a
+				href="#/contact"
+				class="flex-1 rounded-full bg-coral px-4 py-3 text-center font-semibold text-on-accent no-underline"
+				>Hire me</a
+			>
+		</div>
+
+		<!-- FEATURE NEW: full profile dialog, opened from "Who I am". Scrolls inside the window. -->
+		<div
+			class="modal fade"
+			id="profileModal"
+			tabindex="-1"
+			aria-labelledby="profileTitle"
+			aria-hidden="true"
+		>
+			<div
+				class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg"
+			>
+				<div class="modal-content">
+					<button
+						type="button"
+						class="btn-close position-absolute end-0 top-0 m-4 z-10"
+						data-bs-dismiss="modal"
+						aria-label="Close profile"
+					></button>
+					<div class="modal-body p-0">
+						<div class="grid gap-6 p-6 md:grid-cols-[240px_1fr] md:p-10">
+							<div>
+								<img
+									src="./assets/profile.png"
+									alt="Portrait of Tha Leapheng"
+									width="1024"
+									height="1024"
+									class="aspect-square w-full rounded-3xl object-cover"
+								/>
+								<div class="mt-4 grid gap-2 text-sm text-soft">
+									<span>📍 Sen Sok, Phnom Penh, Cambodia</span>
+									<a
+										href="mailto:heng334466@gmail.com"
+										class="text-ink no-underline"
+										>✉ heng334466@gmail.com</a
+									>
+									<a
+										href="https://github.com/HengLeap-45"
+										target="_blank"
+										rel="noopener"
+										class="text-ink no-underline"
+										>⌥ github.com/HengLeap-45</a
+									>
+								</div>
+							</div>
+							<div>
+								<p
+									class="mb-1 text-sm font-bold uppercase tracking-widest"
+									style="color: var(--link)"
+								>
+									Profile
+								</p>
+								<h2
+									id="profileTitle"
+									class="font-display text-4xl font-bold tracking-tight"
+								>
+									Tha Leapheng
+								</h2>
+								<p class="text-soft">
+									Management Information System student · Web designer and
+									front-end developer
+								</p>
+								<p class="mt-4">
+									Motivated Information Technology student with a strong
+									interest in web design and front-end development. I enjoy
+									learning new technologies, creating user-friendly websites,
+									and working with others on projects.
+								</p>
+
+								<h3 class="mt-6 font-display text-xl font-bold">Education</h3>
+								<ul class="mt-2 grid list-none gap-3 p-0 text-sm">
+									<li>
+										<b>Bachelor of MIS</b>, SETECH Institute. Year 1, currently
+										developing skills in web development, programming and IT.
+									</li>
+									<li>
+										<b>Short Course (C1)</b>, NTTI Institute, 03/2026 – 06/2026.
+										Design with Photoshop.
+									</li>
+									<li>
+										<b>Short Course (Pre-university)</b>, ISTAD Institute,
+										05/2025 – 08/2026. Web design.
+									</li>
+								</ul>
+
+								<h3 class="mt-6 font-display text-xl font-bold">Skills</h3>
+								<div class="mt-2 flex flex-wrap gap-2 text-sm">
+									<span class="rounded-full border-2 border-ink px-3 py-1"
+										>HTML</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>CSS</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>Tailwind CSS</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>Bootstrap</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>Basic JavaScript</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>Python</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>Figma</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>Photoshop</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>GitHub</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>Microsoft Office</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>AI tools</span
+									><span class="rounded-full border-2 border-ink px-3 py-1"
+										>Khmer and English typing</span
+									>
+								</div>
+
+								<h3 class="mt-6 font-display text-xl font-bold">
+									Web design projects (2025 – 2026)
+								</h3>
+								<ul class="mt-2 grid list-disc gap-2 pl-5 text-sm text-soft">
+									<li>
+										Designed and developed responsive websites using HTML, CSS,
+										Tailwind CSS and Bootstrap, focusing on clean layouts and
+										user-friendly interfaces.
+									</li>
+									<li>
+										Created website designs and prototypes in Figma, including
+										page layouts, navigation, cards, buttons and responsive
+										design concepts.
+									</li>
+									<li>
+										Added basic interactive features with JavaScript to improve
+										how the websites work.
+									</li>
+									<li>
+										Used GitHub to manage, organise and share project code while
+										collaborating with classmates.
+									</li>
+								</ul>
+
+								<div class="mt-6 flex flex-wrap gap-3">
+									<a
+										href="mailto:heng334466@gmail.com?subject=Hello%20Tha%20Leapheng"
+										class="btn-pill bg-coral text-on-accent"
+										>Email me</a
+									>
+									<a
+										href="mailto:heng334466@gmail.com?subject=CV%20request"
+										class="btn-pill border-2 border-ink text-ink"
+										>Request my CV</a
+									>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- FEATURE NEW: image lightbox -->
+		<div
+			class="modal fade"
+			id="lightboxModal"
+			tabindex="-1"
+			aria-labelledby="lightboxTitle"
+			aria-hidden="true"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<div class="modal-content p-4">
+					<img
+						id="lightboxImg"
+						src=""
+						alt=""
+						class="block w-full rounded-2xl"
+					/>
+					<p
+						id="lightboxTitle"
+						class="mb-0 mt-3 text-center font-display text-xl font-bold"
+					></p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Search modal -->
+		<div
+			class="modal fade"
+			id="searchModal"
+			tabindex="-1"
+			aria-labelledby="searchTitle"
+			aria-hidden="true"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content p-6 md:p-8">
+					<h3 id="searchTitle" class="mb-4 font-display text-3xl font-bold">
+						Search the site
+					</h3>
+					<input
+						id="searchInput"
+						type="search"
+						class="form-control form-control-lg mb-4"
+						placeholder="Try 'branding' or 'pricing'"
+						aria-label="Search"
+					/>
+					<ul id="searchResults" class="m-0 grid list-none gap-2 p-0"></ul>
+				</div>
+			</div>
+		</div>
+
+		<!-- Toast -->
+		<div
+			class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3"
+			style="z-index: 1090; margin-bottom: 4rem"
+		>
+			<div
+				id="toast"
+				class="toast align-items-center border-0 rounded-2xl shadow-lg"
+				role="status"
+				aria-live="polite"
+				aria-atomic="true"
+			>
+				<div class="d-flex">
+					<div class="toast-body font-semibold" id="toastBody"></div>
+					<button
+						type="button"
+						class="btn-close me-3 m-auto"
+						data-bs-dismiss="toast"
+						aria-label="Close"
+					></button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Article offcanvas -->
+		<div
+			class="offcanvas offcanvas-end"
+			tabindex="-1"
+			id="articleCanvas"
+			aria-labelledby="articleTitle"
+			style="width: min(520px, 100%)"
+		>
+			<div class="offcanvas-header">
+				<span class="font-semibold text-soft" id="articleTag"></span
+				><button
+					type="button"
+					class="btn-close"
+					data-bs-dismiss="offcanvas"
+					aria-label="Close"
+				></button>
+			</div>
+			<div class="offcanvas-body">
+				<div class="mb-4 h-1 w-full overflow-hidden rounded-full bg-line">
+					<div
+						id="readBar"
+						class="h-full w-0"
+						style="background: var(--coral)"
+					></div>
+				</div>
+				<h3
+					id="articleTitle"
+					class="mb-3 font-display text-4xl font-bold tracking-tight"
+				></h3>
+				<p class="text-soft" id="articleMeta"></p>
+				<div class="prose-lite" id="articleBody"></div>
+			</div>
+		</div>
+
+		<!-- Back to top -->
+		<button
+			id="toTop"
+			class="fixed bottom-[88px] right-5 z-[1030] grid h-[52px] w-[52px] place-items-center rounded-full text-xl text-white opacity-0 shadow-lg transition duration-300 pointer-events-none lg:bottom-5"
+			style="background: var(--violet)"
+			aria-label="Back to top"
+		>
+			↑
+		</button>
+
+		<!-- Quick chat -->
+		<button
+			id="chatBtn"
+			class="fixed bottom-[88px] left-5 z-[1030] grid h-[52px] w-[52px] place-items-center rounded-full text-xl text-white shadow-lg lg:bottom-5"
+			style="background: var(--coral)"
+			aria-label="Open quick chat"
+			aria-expanded="false"
+			aria-controls="chatPanel"
+		>
+			💬
+		</button>
+		<div
+			id="chatPanel"
+			class="fixed bottom-[150px] left-5 z-[1030] hidden w-[min(340px,calc(100%-2.5rem))] flex-col overflow-hidden rounded-3xl border border-line shadow-2xl lg:bottom-[84px]"
+			style="background: var(--surface)"
+			role="dialog"
+			aria-label="Quick chat"
+		>
+			<div
+				class="px-5 py-4 font-display text-lg font-bold text-white"
+				style="background: linear-gradient(90deg, var(--coral), var(--violet))"
+			>
+				Ask me anything
+			</div>
+			<div
+				id="chatLog"
+				class="flex max-h-[240px] min-h-[160px] flex-col gap-2 overflow-y-auto p-4 text-sm"
+			></div>
+			<div
+				id="chatChips"
+				class="flex flex-wrap gap-2 border-t border-line p-3 text-sm"
+			></div>
+		</div>
+
+		<!-- Cookie banner -->
+		<div
+			id="cookie"
+			class="fixed bottom-4 left-1/2 z-[1040] hidden w-[calc(100%-2rem)] max-w-[640px] -translate-x-1/2 items-center justify-between gap-4 rounded-2xl px-5 py-4 shadow-2xl"
+			style="background: var(--ink); color: var(--bg)"
+		>
+			<span class="text-sm"
+				>This site uses cookies to improve your experience.</span
+			>
+			<div class="flex shrink-0 gap-2">
+				<button
+					id="cookieDecline"
+					class="rounded-full border border-current px-4 py-2 text-sm font-semibold"
+				>
+					Decline
+				</button>
+				<button
+					id="cookieAccept"
+					class="rounded-full px-4 py-2 text-sm font-semibold text-on-accent"
+					style="background: var(--sun)"
+				>
+					Accept
+				</button>
+			</div>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+		<script src="./js/space-background.js"></script>
+		<script src="./js/portfolio-site.js"></script>
+	</body>
+</html>
